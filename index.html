@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <title>Galaxy Bounty Board</title>
+        <style>
+            body { background-color: #0d0e15; color: #a2a8bc; font-family: sans-serif; padding: 20px; }
+            h1 { color: #ffaa00; }
+            .tertangkap { text-decoration: line-through; color: #4a4d6b; }
+        </style>
+    </head>
+    <body>
+
+        <h1>🌌 GALAXY BOUNTY HUNTER BOARD</h1>
+
+        <input type="text" id="inputNama" placeholder="Nama buronan bintang...">
+        <button onclick="tambahBuronan()">INPUT TARGET</button>
+
+        <ul id="daftarBuronan">
+       </ul>
+
+       <script>
+        let daftarBuronan = [];
+
+        function tambahBuronan() {
+            let namaInput = document.getElementById("inputNama").value;
+
+            if (namaInput.trim() === "") {
+                alert("Nama buronan tidk boleh kosong!");
+                return;
+            }
+
+            daftarBuronan.push({
+                nama: namaInput, statusTertangkap: false
+            });
+
+            document.getElementById("inputNama").value="";
+            gambarLayar();
+        }
+
+        function gambarLayar() {
+
+           let tempatDaftar = document.getElementById("daftarBuronan");
+            tempatDaftar.innerHTML = "";
+
+            daftarBuronan.forEach(function(buronan, indeks) {
+
+                let barisbaru = document.createElement("li");
+
+                if (buronan.statusTertangkap === true) {
+                    barisbaru.className = "tertangkap";
+                }
+
+                barisbaru.innerText = "🪐 TARGET:" + buronan.nama + " ";
+
+                let tombolTangkap = document.createElement("button");
+                tombolTangkap.innerText = "TANGKAP ⚡";
+
+                tombolTangkap.onclick = function() {
+                    tangkapTarget(indeks);
+                };
+
+                barisbaru.appendChild(tombolTangkap);
+                tempatDaftar.appendChild(barisbaru);
+            });
+        }
+
+        function tangkapTarget(indeks) {
+        daftarBuronan[indeks].statusTertangkap = true;
+        gambarLayar();
+    }
+       </script>
+    </body>
+</html>
